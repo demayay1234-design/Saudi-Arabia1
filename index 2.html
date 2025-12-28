@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع حجز التذاكر — السعودية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark">
+
+<!-- صوت الضغط -->
+<audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+<!-- شريط الأخبار -->
+<div class="news-bar">
+  <span id="newsText"></span>
+</div>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="brand">موقع الرحلات ✨</div>
+  <nav class="nav-links">
+    <a href="#" class="nav-item" data-target="hero">الواجهة</a>
+    <a href="#" class="nav-item" data-target="home">الرئيسية</a>
+    <a href="#" class="nav-item" data-target="tickets">التذاكر</a>
+    <a href="#" class="nav-item" data-target="about">عن الموقع</a>
+    <a href="#" class="nav-item" data-target="contact">تواصل معنا</a>
+  </nav>
+  <button id="colorToggle" class="theme-btn">🎨</button>
+  <select id="langSelect" class="lang-select">
+    <option value="ar">عربي</option>
+    <option value="en">English</option>
+    <option value="cn">中文</option>
+  </select>
+</header>
+
+<!-- الواجهة -->
+<main id="hero" class="section hero-section active">
+  <canvas id="stars"></canvas>
+  <div class="hero-bg" style="background-image:url('https://i.imgur.com/4AWTiwI.jpeg');"></div>
+  <div class="hero-overlay">
+    <h1 class="hero-title" id="heroTitle">اختر وجهتك وابدأ رحلتك المدهشة ✈️🌟</h1>
+    <button id="startBtn" class="cta">ابدأ رحلتك الآن!</button>
+    <div class="counters">
+      <div class="counter"><span id="visitorCount">0</span> زائر 👥</div>
+      <div class="counter"><span id="bookingCount">0</span> حجز 🏷️</div>
+    </div>
+  </div>
+</main>
+
+<!-- الرئيسية -->
+<section id="home" class="section container hidden">
+  <h2 id="homeTitle">مرحباً بكم في موقع حجز التذاكر الرسمي 🎉</h2>
+  <p class="lead" id="homeLead">اكتشفوا وجهات السعودية المدهشة :</p>
+  <p class="desc" id="homeDesc">
+    نحن هنا في موقعنا المخصص لحجز التذاكر، حيث نقدم لكم تجربة فريدة تسلط الضوء
+    على أفضل الوجهات السياحية داخل المملكة العربية السعودية. 🌴🏖️
+  </p>
+</section>
+
+<!-- التذاكر -->
+<section id="tickets" class="section container hidden">
+  <h2 id="ticketsTitle">اختر تذكرتك الآن 🎫</h2>
+  <div id="ticketsGrid" class="tickets-grid"></div>
+</section>
+
+<!-- تفاصيل التذكرة -->
+<section id="ticketDetail" class="section container hidden">
+  <div class="ticket-content">
+    <h2 id="ticketName"></h2>
+    <img id="ticketImage" src="" alt="ticket image">
+    <div class="ticket-actions">
+      <button id="openJourney" class="btn primary">ابدأ رحلتك ✈️</button>
+      <button id="backToTickets" class="btn">اختر وجهتك التالية 🔄</button>
+    </div>
+  </div>
+</section>
+
+<!-- عن الموقع (معدل النص فقط) -->
+<section id="about" class="section container hidden">
+  <h2 id="aboutTitle">عن الموقع 🏢</h2>
+  <p id="aboutDesc">
+    موقعنا هو نتاج جهد طلابي متميز، حيث قامت مجموعة من الطالبات بتصميمه كجزء من
+    مشروع تعليمي يهدف إلى تقديم تجربة حجز تذاكر مميزة لمستخدميه. نحن نعرض لكم
+    أفضل الوجهات السياحية في السعودية، مع خيارات متعددة للتذاكر، بما يضمن لكم
+    رحلة لا تُنسى.
+    <br><br>
+    <strong>ماذا نقدم لكم؟</strong><br>
+    • حجز تذاكر مباشرة بسهولة وأمان.<br>
+    • واجهات مبتكرة من تصميم الطالبات.<br>
+    • عرض أبرز المواقع السياحية في السعودية.<br>
+    • رحلات مريحة وبأسعار تنافسية.
+  </p>
+</section>
+
+<!-- تواصل معنا -->
+<section id="contact" class="section container hidden">
+  <h2 id="contactTitle">تواصل معنا ✉️</h2>
+  <form class="contact-form">
+    <label><span id="nameLabel">الاسم</span><input required></label>
+    <label><span id="emailLabel">البريد الإلكتروني</span><input type="email" required></label>
+    <label><span id="msgLabel">الرسالة</span><textarea required></textarea></label>
+    <button type="submit" class="btn primary" id="sendBtn">إرسال</button>
+  </form>
+</section>
+
+<!-- تقييمات الموقع -->
+<section id="reviews" class="section container">
+  <h2>تقييمات المستخدمين ⭐⭐⭐⭐⭐</h2>
+  <div class="reviews-container">
+    <div class="review">"أفضل موقع لحجز التذاكر!" - أحمد</div>
+    <div class="review">"واجهة جميلة وتجربة سهلة." - ليلى</div>
+    <div class="review">"أعجبني تنقل الموقع وتأثيراته الرائعة." - محمد</div>
+    <div class="review">"أنصح الجميع باستخدامه." - سارة</div>
+  </div>
+
+  <!-- الحقوق (بدون تغيير الشكل) -->
+  <p style="text-align:center;margin-top:20px;color:#bdbdbd;font-size:14px;">
+    تم تصميم هذا الموقع بواسطة ديمه هوساوي ©️
+  </p>
+</section>
+
+<button id="scrollTop">↑</button>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

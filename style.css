@@ -1,0 +1,80 @@
+::root{
+  --bg:#000; --panel:#0f0f10; --text:#fff; --muted:#bdbdbd; --accent:#ffcc00;
+  --max-width:1100px;
+}
+body{
+  margin:0; font-family:"Segoe UI",Tahoma,Arial; background:var(--bg); color:var(--text);
+  min-height:100vh; overflow-x:hidden; scroll-behavior:smooth; transition: all 0.5s;
+}
+
+/* شريط الأخبار */
+.news-bar{
+  width:100%; background:var(--accent); color:#000; padding:8px 12px; font-weight:600; font-size:14px;
+  white-space:nowrap; overflow:hidden; position:relative;
+}
+#newsText{position:absolute; white-space:nowrap; font-weight:700;}
+
+/* Navbar */
+.navbar{display:flex; align-items:center; gap:12px; padding:14px 18px; position:sticky; top:0; background:var(--panel); z-index:100;}
+.brand{font-weight:800; font-size:18px;}
+.nav-links{display:flex; gap:10px; flex:1; justify-content:center; align-items:center;}
+.nav-item{color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:8px; cursor:pointer; transition:all .3s;}
+.nav-item:hover{background:rgba(255,255,255,0.1); color:var(--accent); transform:translateY(-2px);}
+.theme-btn{margin-left:6px; background:transparent; border:none; font-size:20px; cursor:pointer;}
+.lang-select{margin-left:6px; padding:4px; border-radius:6px;}
+
+/* الواجهة */
+.hero-section{position:relative; height:70vh; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.hero-bg{
+  position:absolute; inset:0; background:linear-gradient(45deg,#ff4e50,#f9d423,#1fa2ff,#12d8fa); background-size:400% 400%;
+  animation:gradientBG 15s ease infinite; filter:brightness(.4) contrast(1.05); z-index:1;
+}
+@keyframes gradientBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-overlay{position:absolute; text-align:center; z-index:20; top:50%; left:50%; transform:translate(-50%,-50%);}
+.hero-title{font-size:34px; margin-bottom:14px; opacity:0; transform: translateY(30px); animation: fadeSlide 1s forwards;}
+@keyframes fadeSlide{to{opacity:1; transform: translateY(0);}}
+.cta{background:transparent; border:2px solid var(--accent); color:var(--text); padding:12px 18px; border-radius:10px; cursor:pointer; transition:all .3s;}
+.cta:hover{background:rgba(255,255,255,0.1); transform:scale(1.05);}
+.cta:active{transform:scale(0.95); box-shadow:0 0 12px var(--accent);}
+
+/* محتوى الأقسام */
+.container{padding:28px; max-width:var(--max-width); margin:20px auto;}
+.section.hidden{display:none;} .lead{color:var(--muted);} .desc{line-height:1.6;}
+
+/* التذاكر */
+.tickets-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
+.ticket-card{cursor:pointer; perspective:1000px;}
+.ticket-card img{width:100%; display:block; border-radius:12px; transition:all .5s; transform-style:preserve-3d;}
+.ticket-card:hover img{transform:rotateY(15deg) rotateX(5deg) scale(1.05); box-shadow:0 12px 20px rgba(255,255,255,0.3); filter:brightness(1.1);}
+.ticket-card:active img{transform:scale(0.95); box-shadow:0 0 10px var(--accent);}
+
+/* تفاصيل التذكرة */
+.ticket-content img{max-width:900px; width:100%; border-radius:10px; transition:transform .3s;}
+.ticket-content img:hover{transform:scale(1.02);}
+
+/* أزرار */
+.btn{padding:10px 16px; border-radius:8px; text-decoration:none; display:inline-block;
+  background:transparent; border:1px solid rgba(255,255,255,0.08); color:var(--text); cursor:pointer; transition:all .3s;}
+.btn:hover{background:rgba(255,255,255,0.05);} .btn.primary{background:rgba(255,255,255,0.05);}
+.btn:active{transform:scale(0.95); box-shadow:0 0 12px var(--accent);}
+
+/* النموذج */
+.contact-form{display:flex; flex-direction:column; gap:8px; max-width:540px;}
+.contact-form input, .contact-form textarea{padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.04);
+background:transparent; color:var(--text); resize:vertical; transition:border .3s;}
+.contact-form input:focus, .contact-form textarea:focus{border:1px solid var(--accent);}
+.contact-form label{display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--muted);}
+
+/* زر العودة للأعلى */
+#scrollTop{position:fixed; left:18px; bottom:18px; z-index:90; border-radius:50%;
+width:44px; height:44px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05);
+color:var(--text); display:none; cursor:pointer; font-size:22px;}
+
+/* العدادات */
+.counters{display:flex; gap:16px; justify-content:center; margin-top:20px;}
+.counter{background:rgba(255,255,255,0.05); padding:8px 14px; border-radius:8px; font-weight:600;}
+
+/* التقييمات */
+.reviews-container{display:flex; gap:14px; overflow:hidden; margin-top:16px; animation:reviewsMove 12s linear infinite;}
+.review{background:rgba(255,255,255,0.05); padding:12px 18px; border-radius:10px; min-width:240px; text-align:center;}
+@keyframes reviewsMove{0%{transform:translateX(100%);} 100%{transform:translateX(-100%);}}
